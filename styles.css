@@ -66,30 +66,41 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
   border-bottom: 1px solid var(--line);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-.brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.2; }
-.brand-name { font-family: var(--serif); font-weight: 700; font-size: 1.25rem; color: var(--navy); }
-.brand-sub { font-size: .85rem; color: var(--muted); }
+.brand { text-decoration: none; display: flex; align-items: center; gap: 16px; }
+.brand-logo { height: 54px; width: auto; }
+.brand-divider { width: 1px; height: 34px; background: var(--line); }
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-name { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: var(--navy); }
+.brand-sub { font-size: .8rem; color: var(--muted); }
 .nav { display: flex; align-items: center; gap: 28px; }
 .nav a:not(.btn) { text-decoration: none; font-weight: 500; font-size: .97rem; color: var(--ink); }
 .nav a:not(.btn):hover { color: var(--burgundy); }
 .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--navy); margin: 5px 0; transition: transform .2s, opacity .2s; }
 
-/* Hero: split screen, photo runs to the right edge */
+/* Hero: blurred Birmingham skyline behind the text, portrait panel on the right */
 .hero {
-  background: var(--cream);
+  position: relative;
   display: grid;
   grid-template-columns: 1fr minmax(0, 520px);
   min-height: 620px;
+  color: var(--white);
+  background:
+    linear-gradient(100deg, rgba(21,26,23,.82) 0%, rgba(21,26,23,.6) 50%, rgba(21,26,23,.3) 100%),
+    url("images/birmingham-skyline-blur.jpg") center 60% / cover no-repeat,
+    var(--navy-dark);
 }
 .hero-copy {
   align-self: center;
   padding: 80px 56px 80px max(24px, calc((100vw - 1140px) / 2));
 }
-.hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); margin-bottom: 14px; }
-.hero-title { font-size: 1.15rem; font-weight: 600; color: var(--burgundy); margin-bottom: 24px; line-height: 1.5; }
-.hero-lead { font-size: 1.15rem; color: var(--muted); max-width: 540px; margin-bottom: 34px; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); margin-bottom: 14px; color: var(--white); }
+.hero-title { font-size: 1.15rem; font-weight: 600; color: var(--brass-light); margin-bottom: 24px; line-height: 1.5; }
+.hero-title span { display: block; }
+.hero h1, .hero-title, .hero-lead { text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.hero-lead { font-size: 1.15rem; color: rgba(255,255,255,.9); max-width: 540px; margin-bottom: 34px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-avatar { display: none; }
 .hero-photo { position: relative; border-left: 6px solid var(--burgundy); }
 .hero-photo img {
   position: absolute; inset: 0;
@@ -250,13 +261,32 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
   .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero-photo { order: -1; height: 440px; border-left: 0; border-bottom: 6px solid var(--burgundy); }
-  .hero-copy { padding: 40px 24px 56px; }
+  .hero-photo { display: none; }
+  .hero-copy { padding: 44px 24px 52px; }
+  .hero-id { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+  .hero-avatar {
+    display: block; flex: none;
+    width: 92px; height: 92px; border-radius: 50%;
+    object-fit: cover; object-position: center 18%;
+    border: 3px solid var(--brass-light);
+  }
+  .hero { background-position: 0 0, 62% 70%, 0 0; }
+  .hero h1 { font-size: 1.9rem; margin-bottom: 4px; white-space: nowrap; }
+  .hero-title { font-size: .95rem; margin-bottom: 0; }
+  .hero-company { display: none !important; }
+  .hero-lead { font-size: 1.05rem; }
+  .brand-logo { height: 42px; }
+  .brand-divider { height: 28px; }
+  .brand { gap: 12px; }
   .about-inner, .calc-inner, .contact-inner, .vet-inner { grid-template-columns: 1fr; gap: 36px; }
   .stats-inner { grid-template-columns: 1fr; }
   .stat, .stat:first-child { border-left: 0; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.14); }
   .stat:first-child { border-top: 0; }
   .section { padding: 72px 0; }
+}
+
+@media (max-width: 380px) {
+  .brand-divider, .brand-text { display: none; }
 }
 
 @media (max-width: 560px) {
