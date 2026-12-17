@@ -15,28 +15,46 @@ nav.querySelectorAll('a').forEach(link => {
   });
 });
 
-// Payment calculator
-const fields = ['price', 'down', 'rate', 'term'].map(id => document.getElementById(id));
-const paymentEl = document.getElementById('payment');
-const loanEl = document.getElementById('loanAmount');
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const num = id => parseFloat(document.getElementById(id).value) || 0;
+const set = (id, text) => { document.getElementById(id).textContent = text; };
 
-function calculate() {
-  const price = parseFloat(fields[0].value) || 0;
-  const down = parseFloat(fields[1].value) || 0;
-  const rate = (parseFloat(fields[2].value) || 0) / 100 / 12;
-  const months = (parseInt(fields[3].value, 10) || 30) * 12;
-  const principal = Math.max(price - down, 0);
-
-  const payment = rate === 0
-    ? principal / months
-    : principal * rate / (1 - Math.pow(1 + rate, -months));
-
-  paymentEl.textContent = money.format(payment) + '/mo';
-  loanEl.textContent = money.format(principal);
+// Monthly principal and interest for a loan amount
+function monthlyPI(principal, annualRate, years) {
+  const r = annualRate / 100 / 12;
+  const n = years * 12;
+  return r === 0 ? principal / n : principal * r / (1 - Math.pow(1 + r, -n));
 }
 
-fields.forEach(f => f.addEventListener('input', calculate));
-calculate();
+// Payment calculator
+const calc = document.getElementById('calc');
+if (calc) {
+  const update = () => {
+    const principal = Math.max(num('price') - num('down'), 0);
+    const pi = monthlyPI(principal, num('rate'), num('term') || 30);
+    const ti = num('tax') / 12 + num('ins') / 12 + num('hoa');
+    set('payment', money.format(pi + ti) + '/mo');
+    set('pi', money.format(pi));
+    set('ti', money.format(ti));
+    set('loanAmount', money.format(principal));
+  };
+  calc.addEventListener('input', update);
+  update();
+}
+
+// Affordability calculator: total debts at about 43% of gross monthly income
+const afford = document.getElementById('afford');
+if (afford) {
+  const update = () => {
+    const maxHousing = Math.max(num('a-income') / 12 * 0.43 - num('a-debts'), 0);
+    const maxPI = Math.max(maxHousing - num('a-ti'), 0);
+    const perDollar = monthlyPI(1, num('a-rate'), num('a-term') || 30);
+    const loan = perDollar > 0 ? maxPI / perDollar : 0;
+    set('a-price', money.format(loan + num('a-down')));
+    set('a-payment', money.format(maxHousing) + '/mo');
+  };
+  afford.addEventListener('input', update);
+  update();
+}
 
 document.getElementById('year').textContent = new Date().getFullYear();

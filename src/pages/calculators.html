@@ -1,0 +1,92 @@
+<!--
+title: Mortgage Calculators | Payment and Affordability | Royce Sharp, Fairway
+description: Estimate your monthly mortgage payment with taxes and insurance, or see how much home you may be able to afford, with calculators from Birmingham loan officer Royce Sharp.
+nav: calculators
+-->
+    <section class="page-hero">
+      <div class="container">
+        <h1>Mortgage calculators</h1>
+        <p>Run a few numbers to get a feel for your budget. When you are ready for exact figures, Royce will put together a personalized estimate.</p>
+      </div>
+    </section>
+
+    <section class="section" id="payment-calculator">
+      <div class="container calc-inner">
+        <div class="calc-copy">
+          <h2>Monthly payment</h2>
+          <p>Estimate your full monthly payment, including principal, interest, property taxes, homeowners insurance, and HOA dues.</p>
+        </div>
+        <form class="calc" id="calc" onsubmit="return false">
+          <label>Home price
+            <input type="number" id="price" value="250000" min="0" step="1000" inputmode="numeric">
+          </label>
+          <label>Down payment
+            <input type="number" id="down" value="8750" min="0" step="500" inputmode="numeric">
+          </label>
+          <label>Interest rate (%)
+            <input type="number" id="rate" value="6.5" min="0" step="0.125" inputmode="decimal">
+          </label>
+          <label>Loan term
+            <select id="term">
+              <option value="30">30 years</option>
+              <option value="20">20 years</option>
+              <option value="15">15 years</option>
+            </select>
+          </label>
+          <label>Property taxes (yearly)
+            <input type="number" id="tax" value="1200" min="0" step="50" inputmode="numeric">
+          </label>
+          <label>Home insurance (yearly)
+            <input type="number" id="ins" value="1800" min="0" step="50" inputmode="numeric">
+          </label>
+          <label>HOA dues (monthly)
+            <input type="number" id="hoa" value="0" min="0" step="10" inputmode="numeric">
+          </label>
+          <div></div>
+          <div class="calc-result">
+            <span>Estimated monthly payment</span>
+            <strong id="payment">$0</strong>
+            <small>Principal and interest <span id="pi">$0</span>, taxes and insurance <span id="ti">$0</span>. Loan amount <span id="loanAmount">$0</span>.</small>
+          </div>
+          <p class="calc-note">Does not include mortgage insurance or VA funding fee, which may apply. This estimate is for illustration only and is not a loan offer or commitment to lend.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="affordability">
+      <div class="container calc-inner">
+        <div class="calc-copy">
+          <h2>How much can I afford?</h2>
+          <p>A rough estimate based on keeping your total monthly debts, including your new housing payment, at about 43% of your gross monthly income. Actual limits depend on the loan program and your full financial picture.</p>
+        </div>
+        <form class="calc" id="afford" onsubmit="return false">
+          <label>Yearly household income (before taxes)
+            <input type="number" id="a-income" value="75000" min="0" step="1000" inputmode="numeric">
+          </label>
+          <label>Monthly debt payments
+            <input type="number" id="a-debts" value="500" min="0" step="25" inputmode="numeric">
+          </label>
+          <label>Down payment
+            <input type="number" id="a-down" value="10000" min="0" step="500" inputmode="numeric">
+          </label>
+          <label>Interest rate (%)
+            <input type="number" id="a-rate" value="6.5" min="0" step="0.125" inputmode="decimal">
+          </label>
+          <label>Taxes, insurance, and HOA (monthly)
+            <input type="number" id="a-ti" value="250" min="0" step="10" inputmode="numeric">
+          </label>
+          <label>Loan term
+            <select id="a-term">
+              <option value="30">30 years</option>
+              <option value="15">15 years</option>
+            </select>
+          </label>
+          <div class="calc-result">
+            <span>Estimated home price</span>
+            <strong id="a-price">$0</strong>
+            <small>Monthly housing payment about <span id="a-payment">$0</span>.</small>
+          </div>
+          <p class="calc-note">For illustration only. This is not a pre-approval or a commitment to lend. Talk with Royce for a pre-approval based on your actual credit, income, and assets.</p>
+        </form>
+      </div>
+    </section>
