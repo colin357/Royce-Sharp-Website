@@ -156,11 +156,28 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
 }
 .steps p { color: var(--muted); font-size: .97rem; }
 
+/* Reviews */
+.reviews { columns: 3; column-gap: 20px; }
+.review {
+  break-inside: avoid;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  margin-bottom: 20px;
+}
+.stars { display: flex; gap: 3px; margin-bottom: 14px; }
+.stars svg { width: 18px; height: 18px; fill: var(--burgundy); }
+.review blockquote { font-size: 1rem; line-height: 1.65; color: var(--ink); margin-bottom: 18px; }
+.review figcaption { display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-top: 14px; }
+.review figcaption strong { color: var(--navy); }
+.review figcaption span { font-size: .88rem; color: var(--muted); }
+
 /* Calculator */
 .calc-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
 .calc-copy p { color: var(--muted); }
 .calc {
-  background: var(--white);
+  background: var(--cream);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 32px;
@@ -208,6 +225,7 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
 
 /* Responsive */
 @media (max-width: 1000px) {
+  .reviews { columns: 2; }
   .stats-inner { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(3) { border-left: 0; padding-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.14); }
@@ -244,6 +262,7 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .card-grid, .steps, .vet-list { grid-template-columns: 1fr; }
+  .reviews { columns: 1; }
   .calc { grid-template-columns: 1fr; padding: 24px; }
   .hero-actions .btn { width: 100%; text-align: center; }
 }
