@@ -1,12 +1,13 @@
 :root {
-  --navy: #14254a;
-  --navy-dark: #0d1a36;
-  --burgundy: #7a1712;
-  --burgundy-dark: #5e100c;
-  --cream: #f6f2ec;
-  --ink: #1d2433;
-  --muted: #5a6275;
-  --line: #e2ddd4;
+  --navy: #1f2622;       /* deep charcoal, primary dark */
+  --navy-dark: #151a17;
+  --burgundy: #8a6230;   /* brass accent */
+  --burgundy-dark: #6f4e25;
+  --brass-light: #d4b07a;
+  --cream: #f3efe7;
+  --ink: #232825;
+  --muted: #5d625e;
+  --line: #e1dbd0;
   --white: #ffffff;
   --radius: 10px;
   --serif: "Libre Baskerville", Georgia, serif;
@@ -74,28 +75,34 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
 .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--navy); margin: 5px 0; transition: transform .2s, opacity .2s; }
 
-/* Hero */
-.hero { background: var(--cream); padding: 72px 0 0; overflow: hidden; }
-.hero-inner { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: end; }
-.hero-copy { padding-bottom: 80px; }
+/* Hero: split screen, photo runs to the right edge */
+.hero {
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 520px);
+  min-height: 620px;
+}
+.hero-copy {
+  align-self: center;
+  padding: 80px 56px 80px max(24px, calc((100vw - 1140px) / 2));
+}
 .hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); margin-bottom: 14px; }
 .hero-title { font-size: 1.15rem; font-weight: 600; color: var(--burgundy); margin-bottom: 24px; line-height: 1.5; }
 .hero-lead { font-size: 1.15rem; color: var(--muted); max-width: 540px; margin-bottom: 34px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-photo { position: relative; border-left: 6px solid var(--burgundy); }
 .hero-photo img {
-  width: 100%;
-  max-width: 420px;
-  margin-left: auto;
-  border-radius: 14px 14px 0 0;
-  box-shadow: 0 24px 50px -20px rgba(20,37,74,.45);
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 20%;
 }
 
 /* Stats */
-.stats { background: var(--navy); color: var(--white); }
-.stats-inner { display: grid; grid-template-columns: repeat(3, 1fr); }
+.stats { background: var(--navy-dark); color: var(--white); }
+.stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); }
 .stat { padding: 34px 28px; border-left: 1px solid rgba(255,255,255,.14); }
 .stat:first-child { border-left: 0; padding-left: 0; }
-.stat strong { display: block; font-family: var(--serif); font-size: 1.5rem; margin-bottom: 4px; }
+.stat strong { display: block; font-family: var(--serif); font-size: 1.4rem; margin-bottom: 4px; color: var(--brass-light); }
 .stat span { color: rgba(255,255,255,.78); font-size: .95rem; }
 .stat a { color: var(--white); }
 
@@ -119,6 +126,23 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
 }
 .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(20,37,74,.35); }
 .card p { color: var(--muted); font-size: .96rem; }
+
+/* Veterans */
+.veterans { background: var(--navy); color: rgba(255,255,255,.85); }
+.veterans h2 { color: var(--white); }
+.vet-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.vet-copy p { margin-bottom: 18px; }
+.vet-copy .btn { margin-top: 12px; }
+.vet-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.vet-list li {
+  border: 1px solid rgba(255,255,255,.14);
+  border-top: 3px solid var(--brass-light);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  background: rgba(255,255,255,.03);
+}
+.vet-list h3 { color: var(--white); }
+.vet-list p { font-size: .95rem; color: rgba(255,255,255,.75); }
 
 /* Steps */
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 44px; }
@@ -162,7 +186,7 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
 .calc-note { grid-column: 1 / -1; font-size: .82rem; color: var(--muted); }
 
 /* Contact */
-.contact { background: var(--burgundy); color: var(--white); }
+.contact { background: var(--navy); color: var(--white); border-top: 6px solid var(--burgundy); }
 .contact h2 { color: var(--white); }
 .contact-inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
 .contact-copy p { color: rgba(255,255,255,.85); margin-bottom: 30px; font-size: 1.08rem; max-width: 520px; }
@@ -184,6 +208,9 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
 
 /* Responsive */
 @media (max-width: 1000px) {
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.14); }
   .card-grid { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
 }
@@ -204,10 +231,10 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  .hero { padding-top: 48px; }
-  .hero-inner, .about-inner, .calc-inner, .contact-inner { grid-template-columns: 1fr; gap: 36px; }
-  .hero-copy { padding-bottom: 0; }
-  .hero-photo img { margin: 0 auto; max-width: 340px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-photo { order: -1; height: 440px; border-left: 0; border-bottom: 6px solid var(--burgundy); }
+  .hero-copy { padding: 40px 24px 56px; }
+  .about-inner, .calc-inner, .contact-inner, .vet-inner { grid-template-columns: 1fr; gap: 36px; }
   .stats-inner { grid-template-columns: 1fr; }
   .stat, .stat:first-child { border-left: 0; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.14); }
   .stat:first-child { border-top: 0; }
@@ -216,7 +243,7 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
 
 @media (max-width: 560px) {
   body { font-size: 16px; }
-  .card-grid, .steps { grid-template-columns: 1fr; }
+  .card-grid, .steps, .vet-list { grid-template-columns: 1fr; }
   .calc { grid-template-columns: 1fr; padding: 24px; }
   .hero-actions .btn { width: 100%; text-align: center; }
 }
